@@ -1,6 +1,6 @@
-# Git commit practice · 3 staging puzzles
+# Git commit practice · 4 staging puzzles
 
-Can you commit one file without losing the changes you staged in another? Predict the result of each command, then open the answer. All three exercises start from the **same fresh snapshot**. Both files are already tracked.
+Can you commit one file without losing the changes you staged in another? Predict the result of each command, then open the answer. The first three exercises start from the **same fresh snapshot**. Both files are already tracked.
 
 | File | Last commit (HEAD) | Staging area (index) | Working file |
 | --- | --- | --- | --- |
@@ -59,10 +59,46 @@ git commit -m "Set coffee price"
 
 </details>
 
+## 4. Undo staging without throwing away a correction
+
+Start a separate exercise in a **new empty folder**. You maintain two test fixtures. A paint estimate uses a required area of 350 sq ft, and a birthday record uses a regular lunar month. The calendar change is ready, but the area needs review. How do you commit only the month without losing the latest area estimate?
+
+```sh
+git init
+echo 350 > coverage.txt
+echo regular > birth-month.txt
+git add coverage.txt birth-month.txt
+git commit -m "Start with two fixtures"
+echo 352 > coverage.txt
+echo leap > birth-month.txt
+git add coverage.txt birth-month.txt
+echo 360 > coverage.txt
+git restore --staged coverage.txt
+git commit -m "Fix month type"
+git show HEAD:coverage.txt
+git show HEAD:birth-month.txt
+git status --short
+```
+
+<details>
+<summary>What happened to 350, 352 and 360?</summary>
+
+The commit contains **350** and **leap**. The working copy of coverage.txt still says **360**. Unstaging replaced the intermediate 352 in the index with the original 350. The last line of output is ` M coverage.txt`. Compare `git diff` and `git diff --cached` before committing to see why.
+
+The data comes from two free examples we made. Check [paint coverage with RenoDigits](https://renodigits.com/paint-calculator/) or compare [regular and leap months using Oranuri](https://oranuri.com/calendar/). Use fictional dates in practice repositories.
+
+</details>
+
+### 한국어 실습 · 수정한 값을 남겨 두고 한 파일만 커밋하기
+
+위 명령을 빈 폴더에서 따라 해 보세요. `git restore --staged coverage.txt`로 준비 목록에서 면적 변경을 빼면 커밋에는 350이 들어가고 작업 파일에는 360이 남아요. 달력 파일에는 leap이 기록됩니다. 면적 예제와 달력 예제는 [무료 실습 12개](https://oranuri-workbook.lightbetta2048.chatgpt.site/try/?utm_source=github&utm_medium=readme&utm_campaign=practice_ko#git)에서 골라 볼 수 있어요. 예제 아래에 저희가 제작한 유료 도구와 실습서도 표시돼요.
+
+[Try the interactive Git quiz and eight other free exercises](https://oranuri-practice.lightbetta2048.chatgpt.site/try/?utm_source=github&utm_medium=readme&utm_campaign=practice_en#git). Our paid workbooks and tools are optional.
+
 ## More practice
 
 [Try a free interactive question](https://oranuri-practice.lightbetta2048.chatgpt.site/?utm_source=github&utm_medium=readme&utm_campaign=git_triads#git) · [Index Room on Gumroad · $5](https://geeanster.gumroad.com/l/nytadt?utm_source=github&utm_medium=readme&utm_campaign=git_triads)
 
-We make Index Room. The optional paid download includes 16 prediction cards and an interactive two-file lab. These three exercises are free and require no signup.
+We make Index Room. The optional paid download includes 16 prediction cards and an interactive two-file lab. These four exercises are free and require no signup.
 
 [Git commit reference](https://git-scm.com/docs/git-commit) · [Git status reference](https://git-scm.com/docs/git-status)
