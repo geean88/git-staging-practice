@@ -97,7 +97,9 @@ The data comes from two free examples we made. Check [paint coverage with RenoDi
 
 ## More practice
 
-[Try a free interactive question](https://oranuri-practice.lightbetta2048.chatgpt.site/?utm_source=github&utm_medium=readme&utm_campaign=git_triads#git) · [Index Room on Gumroad · $5](https://geeanster.gumroad.com/l/nytadt?utm_source=github&utm_medium=readme&utm_campaign=git_triads)
+Before committing a calculator change, try `git diff --cached -- fees.csv` to inspect the staged price and `git diff -- fees.csv` to see any later edits. In a practice repository, stage a fixed cost of 220 and then edit it to 275 without staging again. At a price of 9 and variable cost of 3.50, the staged version breaks even at 40 sales and the working copy at 50. [Check the numbers in our free calculator](https://oranuri-practice.lightbetta2048.chatgpt.site/try/?utm_source=github&utm_medium=readme&utm_campaign=fees#truck) · [한국어 실습](https://oranuri-workbook.lightbetta2048.chatgpt.site/try/?utm_source=github&utm_medium=readme&utm_campaign=fees#truck)
+
+[Try a free interactive question](https://oranuri-practice.lightbetta2048.chatgpt.site/try/?utm_source=github&utm_medium=readme&utm_campaign=git_triads#git) · [Index Room on Gumroad · $5](https://geeanster.gumroad.com/l/nytadt?utm_source=github&utm_medium=readme&utm_campaign=git_triads)
 
 We make Index Room. The optional paid download includes 16 prediction cards and an interactive two-file lab. These four exercises are free and require no signup.
 
